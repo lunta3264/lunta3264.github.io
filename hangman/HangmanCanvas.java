@@ -1,11 +1,3 @@
-/*
- * File: HangmanCanvas.java
- * ------------------------
- * This file keeps track of the Hangman display: the scaffold, the
- * body parts added after each wrong guess, the current state of the
- * secret word and the list of incorrect guesses.
- */
-
 import acm.graphics.*;
 
 public class HangmanCanvas extends GCanvas {
@@ -13,8 +5,8 @@ public class HangmanCanvas extends GCanvas {
 	/** Resets the display so that only the scaffold appears */
 	public void reset() {
 		removeAll();
-		incorrectGuesses = "";
-		incorrectCount = 0;
+		qitiashvili = "";
+		superBiba = 0;
 		computeLayout();
 		drawScaffold();
 
@@ -43,17 +35,12 @@ public class HangmanCanvas extends GCanvas {
 	 * guesses that appears at the bottom of the window.
 	 */
 	public void noteIncorrectGuess(char letter) {
-		incorrectGuesses += letter;
-		guessesLabel.setLabel(incorrectGuesses);
-		incorrectCount++;
-		drawBodyPart(incorrectCount);
+		qitiashvili += letter;
+		guessesLabel.setLabel(qitiashvili);
+		superBiba++;
+		drawBodyPart(superBiba);
 	}
 
-	/*
-	 * Works out where the figure goes. The centre line of the body is
-	 * the horizontal centre of the canvas. The scaffold sits a little
-	 * above the vertical centre so the two labels fit underneath it.
-	 */
 	private void computeLayout() {
 		double width = getWidth();
 		double height = getHeight();
@@ -72,14 +59,12 @@ public class HangmanCanvas extends GCanvas {
 		footY = hipY + LEG_LENGTH;
 	}
 
-	/** Draws the scaffold, the beam and the rope. */
 	private void drawScaffold() {
 		addLine(scaffoldX, scaffoldTop, scaffoldX, scaffoldTop + SCAFFOLD_HEIGHT);
 		addLine(scaffoldX, scaffoldTop, centerX, scaffoldTop);
 		addLine(centerX, scaffoldTop, centerX, headTop);
 	}
 
-	/** Draws the body part that matches the given number of wrong guesses. */
 	private void drawBodyPart(int count) {
 		switch (count) {
 			case 1: drawHead(); break;
@@ -102,28 +87,18 @@ public class HangmanCanvas extends GCanvas {
 		addLine(centerX, bodyTop, centerX, hipY);
 	}
 
-	/*
-	 * Draws one arm. The side is -1 for the left arm and +1 for the
-	 * right arm: an upper arm going out from the shoulder, then a lower
-	 * arm hanging straight down from its end.
-	 */
 	private void drawArm(int side) {
 		double handX = centerX + side * UPPER_ARM_LENGTH;
 		addLine(centerX, shoulderY, handX, shoulderY);
 		addLine(handX, shoulderY, handX, shoulderY + LOWER_ARM_LENGTH);
 	}
 
-	/*
-	 * Draws one leg (-1 = left, +1 = right): a hip segment going out
-	 * from the bottom of the body, then the leg going straight down.
-	 */
 	private void drawLeg(int side) {
 		double legX = centerX + side * HIP_WIDTH;
 		addLine(centerX, hipY, legX, hipY);
 		addLine(legX, hipY, legX, footY);
 	}
 
-	/** Draws one foot (-1 = left, +1 = right), pointing outwards. */
 	private void drawFoot(int side) {
 		double legX = centerX + side * HIP_WIDTH;
 		addLine(legX, footY, legX + side * FOOT_LENGTH, footY);
@@ -146,7 +121,6 @@ public class HangmanCanvas extends GCanvas {
 	private static final int LEG_LENGTH = 108;
 	private static final int FOOT_LENGTH = 28;
 
-	/* Constants for the labels under the scaffold */
 	private static final String WORD_FONT = "SansSerif-36";
 	private static final String GUESSES_FONT = "SansSerif-16";
 	private static final int WORD_LABEL_OFFSET = 50;
@@ -154,17 +128,14 @@ public class HangmanCanvas extends GCanvas {
 	private static final int LABEL_AREA_HEIGHT = WORD_LABEL_OFFSET + GUESSES_LABEL_OFFSET + 10;
 	private static final int MIN_TOP_MARGIN = 10;
 
-	/* Size used if the canvas has not been laid out yet */
 	private static final int DEFAULT_WIDTH = 377;
 	private static final int DEFAULT_HEIGHT = 492;
 
-	/* Instance variables */
 	private GLabel wordLabel;
 	private GLabel guessesLabel;
-	private String incorrectGuesses = "";
-	private int incorrectCount = 0;
+	private String qitiashvili = "";
+	private int superBiba = 0;
 
-	/* Positions worked out in computeLayout() */
 	private double centerX;
 	private double scaffoldX;
 	private double scaffoldTop;
